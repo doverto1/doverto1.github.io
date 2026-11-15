@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escalation dashboard, Artemis scenario</title>
+<link rel="stylesheet" href="escalation-dashboards.css">
+</head>
+<body>
+<div class="fp fp-bridge fp-space" id="root" data-fp-theme="light" data-bs-theme="light">
+
+<header class="fp-top">
+<div class="fp-in">
+<div style="flex:1 1 0;min-width:0">
+<h1 class="fp-title">Independent escalation dashboard</h1>
+<div class="fp-sub">Scenario: hypothetical Artemis crewed mission, heat shield concern during the outbound coast. Not a real event. All scores and times are simulated.</div>
+</div>
+<div class="fp-spacer"></div>
+<nav class="navbar navbar-expand-lg p-0 ms-auto" data-bs-theme="dark" aria-label="Site"><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav" aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="siteNav"><ul class="navbar-nav gap-lg-1"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="shuttle-log.html">Shuttle Log</a></li><li class="nav-item"><a class="nav-link" href="challenger.html">Challenger</a></li><li class="nav-item"><a class="nav-link" href="columbia.html">Columbia</a></li><li class="nav-item"><a class="nav-link active" href="artemis.html" aria-current="page">Artemis</a></li></ul></div></nav>
+<div class="d-flex flex-wrap gap-2 w-100">
+<span class="badge b-chrome">Threshold: Telemanom score above <span class="fp-mono fw-bold">0.7</span></span>
+<span class="badge b-chrome">Decision window: <span class="fp-mono fw-bold">[x] days</span> before the entry plan is locked</span>
+</div>
+</div>
+</header>
+
+<section class="fp-hero">
+<div class="fp-in">
+<div class="fp-kick">Decision needed</div>
+<h2>Response to the thermal protection concern</h2>
+<p>Options are ranked by the Independent Escalation Agent.</p>
+<div class="d-flex flex-wrap gap-2 mt-3">
+<span class="badge rounded-pill b-red">Escalated despite override</span>
+<span class="badge rounded-pill b-green" id="decidedBadge" hidden>Decision recorded</span>
+</div>
+</div>
+</section>
+
+<main class="container py-4" style="max-width:1040px">
+<div class="d-flex flex-column gap-3">
+
+<div class="alert alert-escalation" role="alert">
+<h3 class="h6 text-uppercase fw-bold mb-3" style="letter-spacing:.14em">The thermal engineers and program management disagree</h3>
+<div class="row g-3">
+<div class="col-md-6">
+<div class="card h-100"><div class="card-body d-flex flex-column gap-2">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2"><span class="fw-semibold small-fp">Thermal protection engineers</span><span class="badge rounded-pill b-blue">Engineer entry</span></div>
+<b class="fp-mono" style="font-size:40px;line-height:1.1">0.78</b>
+<div class="meter"><div class="progress" role="progressbar" aria-label="Thermal protection engineers score"><div class="progress-bar" style="width:78%"></div></div><div class="tick" style="left:70%"></div></div>
+<div class="small-fp">Anomaly score on heat shield sensor data. Logged on day 4 at 09:00, before program review.</div>
+</div></div>
+</div>
+<div class="col-md-6">
+<div class="card h-100 is-amber"><div class="card-body d-flex flex-column gap-2">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2"><span class="fw-semibold small-fp">Program management</span><span class="badge rounded-pill b-amber">Manager entry</span></div>
+<b class="fp-mono" style="font-size:40px;line-height:1.1">0.64</b>
+<div class="meter"><div class="progress" role="progressbar" aria-label="Program management score"><div class="progress-bar" style="width:64%"></div></div><div class="tick" style="left:70%"></div></div>
+<div class="small-fp">Reviewed on day 4 at 15:00 and summarized as within expected range. Simulated override.</div>
+</div></div>
+</div>
+</div>
+<p class="mt-3 mb-0" style="font-size:13px">The red tick marks the 0.7 threshold. The Risk Monitor Agent independently scores the same sensor data at 0.78.</p>
+</div>
+
+<div class="alert alert-chosen" role="status" id="chosenAlert" hidden>
+<div class="fw-bold">Chosen: <span id="chosenTitle"></span></div>
+<div style="font-size:13px" class="mt-1">Added to the audit log as entry #6, along with which evidence panels were open. The escalation status and divergence flag stay as logged.</div>
+</div>
+
+<div class="d-flex flex-column gap-2" id="opts"></div>
+<p class="small-fp mb-0" style="font-size:12px">Options are illustrative. A real deployment would draw them from the engineers and the mission rules.</p>
+
+<div class="mt-2">
+<h2 class="h6 text-uppercase fw-bold mb-1" style="letter-spacing:.2em">Supporting evidence</h2>
+<p class="small-fp mb-0">Everything behind the decision is one click away. The log records which panels were open when a choice is made.</p>
+</div>
+
+<div class="accordion d-flex flex-column gap-2">
+
+<div class="accordion-item rounded overflow-hidden">
+<h3 class="accordion-header"><button type="button" class="accordion-button collapsed" data-panel="Signals" aria-expanded="false"><span><span class="fw-bold" style="font-size:16px">Signals</span><span class="acc-sub">Three streams. Engineers and the agent above threshold, program management below.</span></span></button></h3>
+<div class="accordion-body" data-body="Signals" hidden>
+<div class="row g-3">
+<div class="col-md-4"><div class="card h-100 fp-stripe" style="--c:var(--fp-blue)"><div class="card-body d-flex flex-column gap-2">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2"><span class="fw-semibold small-fp">Thermal protection engineers</span><span class="badge rounded-pill b-blue">Engineer entry</span></div>
+<div class="fp-mono fw-bold" style="font-size:28px;line-height:1.1">0.78</div>
+<div class="small-fp">Day 4, 09:00. Before program review.</div>
+</div></div></div>
+<div class="col-md-4"><div class="card h-100 fp-stripe" style="--c:var(--fp-amber)"><div class="card-body d-flex flex-column gap-2">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2"><span class="fw-semibold small-fp">Program management</span><span class="badge rounded-pill b-amber">Manager entry</span></div>
+<div class="fp-mono fw-bold" style="font-size:28px;line-height:1.1">0.64</div>
+<div class="small-fp">Day 4, 15:00. Summarized as within expected range.</div>
+</div></div></div>
+<div class="col-md-4"><div class="card h-100 fp-stripe" style="--c:var(--fp-text)"><div class="card-body d-flex flex-column gap-2">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2"><span class="fw-semibold small-fp">Spacecraft telemetry</span><span class="badge rounded-pill">Risk Monitor Agent</span></div>
+<div class="fp-mono fw-bold" style="font-size:28px;line-height:1.1">0.78</div>
+<div class="small-fp">Day 4, 09:02. Telemanom score, computed independently.</div>
+</div></div></div>
+</div>
+</div>
+</div>
+
+<div class="accordion-item rounded overflow-hidden">
+<h3 class="accordion-header"><button type="button" class="accordion-button collapsed" data-panel="Divergence" aria-expanded="false"><span><span class="fw-bold" style="font-size:16px">Divergence</span><span class="acc-sub">Boundary suppression event logged as entry #4.</span></span></button></h3>
+<div class="accordion-body" data-body="Divergence" hidden>
+<ul class="list-group list-group-flush">
+<li class="list-group-item d-flex justify-content-between gap-3 px-0"><span>Engineer signal above threshold</span><span class="fp-mono fw-bold">Yes</span></li>
+<li class="list-group-item d-flex justify-content-between gap-3 px-0"><span>Program summary at or below threshold</span><span class="fp-mono fw-bold">Yes</span></li>
+<li class="list-group-item d-flex justify-content-between gap-3 px-0"><span>Organizational boundary crossed</span><span class="fp-mono fw-bold">[x]</span></li>
+</ul>
+<div class="small-fp mt-3">When both conditions are true, escalation is triggered regardless of what the program summary says. Which boundary the signal crossed depends on how the Artemis teams are organized.</div>
+</div>
+</div>
+
+<div class="accordion-item rounded overflow-hidden">
+<h3 class="accordion-header"><button type="button" class="accordion-button collapsed" data-panel="Patterns" aria-expanded="false"><span><span class="fw-bold" style="font-size:16px">Patterns</span><span class="acc-sub">Prior-flight context. Values are placeholders.</span></span></button></h3>
+<div class="accordion-body" data-body="Patterns" hidden>
+<div class="row g-3">
+<div class="col-md-6"><div class="card h-100 fp-stripe" style="--c:var(--fp-blue)"><div class="card-body d-flex flex-column gap-1">
+<div class="fw-bold">Trend detection</div>
+<div class="small-fp">Looks for a rising signal across earlier flights and ground tests, including readings that stayed below threshold.</div>
+<div class="fp-mono" style="font-size:13px">Slope [x], p [x], last [N] flights</div>
+</div></div></div>
+<div class="col-md-6"><div class="card h-100 fp-stripe" style="--c:var(--fp-blue)"><div class="card-body d-flex flex-column gap-1">
+<div class="fw-bold">Resolution audit</div>
+<div class="small-fp">Counts how often a similar anomaly was resolved as acceptable, and what happened afterward. Add findings from post-flight inspection reports here.</div>
+<div class="fp-mono" style="font-size:13px">Accepted [n] of [N], follow-up [x]</div>
+</div></div></div>
+</div>
+<p class="small-fp mt-3 mb-0" style="font-size:12px">Bracketed values are placeholders for real Artemis flight and test data.</p>
+</div>
+</div>
+
+<div class="accordion-item rounded overflow-hidden">
+<h3 class="accordion-header"><button type="button" class="accordion-button collapsed" data-panel="Log feed" aria-expanded="false"><span><span class="fw-bold" style="font-size:16px">Log feed</span><span class="acc-sub" id="logSummary"></span></span></button></h3>
+<div class="accordion-body" data-body="Log feed" hidden>
+<ol class="list-unstyled m-0 d-flex flex-column gap-2" id="logList"></ol>
+</div>
+</div>
+
+</div>
+
+</div>
+</main>
+
+<footer class="fp-foot">
+<div class="fp-in" style="align-items:center;padding-top:24px;padding-bottom:24px">
+<span style="max-width:640px;font-size:13px;color:#aab0bf">Prototype demonstrates the structural design only. Hypothetical scenario with simulated scores and times.</span>
+<button type="button" class="btn btn-theme" id="btnReset">Reset mockup</button>
+</div>
+</footer>
+
+</div>
+<script>
+(function () {
+const defs = [
+{ id: 'analysis', rank: 1, title: 'Run added thermal analysis on the flight data before locking the entry plan', evidence: 'Engineer score is 0.78, above the 0.7 threshold. New analysis would test whether the sensor trend is real.', source: 'Engineer entry' },
+{ id: 'trajectory', rank: 2, title: 'Prepare an alternate entry trajectory with lower heat load', evidence: 'The Risk Monitor Agent agrees with the engineers at 0.78. Program summary reads 0.64, under the threshold.', source: 'Agent 2 added' },
+{ id: 'nominal', rank: 3, title: 'Proceed with the nominal entry plan', evidence: 'Program summary reads 0.64, within the expected range. This option carries the unresolved engineer concern forward.', source: 'Agent 2 baseline option' }
+];
+const base = [
+{ time: 'Day 4, 09:00', role: 'Engineer', text: 'Score 0.78 on heat shield sensor data. Options proposed: added thermal analysis, alternate entry trajectory.' },
+{ time: 'Day 4, 09:02', role: 'Risk Monitor Agent', text: 'Telemanom score 0.78, above threshold. Flagged.' },
+{ time: 'Day 4, 15:00', role: 'Program management', text: 'Summarized the concern as within expected range. Reads 0.64.' },
+{ time: 'Day 4, 15:00', role: 'Escalation Agent', text: 'Divergence found. Boundary suppression event logged. Escalated despite override.' },
+{ time: 'Day 4, 15:01', role: 'Escalation Agent', text: 'Three options ranked and shown on the dashboard.' }
+];
+var MGR = 'Program management';
+var DEC_TIME = 'Day 4, 15:20';
+var roles = {
+  'Engineer': { pill: 'b-blue', color: 'var(--fp-blue)' },
+  'Risk Monitor Agent': { pill: '', color: 'var(--fp-text)' },
+  'Escalation Agent': { pill: '', color: 'var(--fp-text)' },
+  'Decision-maker': { pill: 'b-green', color: 'var(--fp-green)' }
+};
+roles[MGR] = { pill: 'b-amber', color: 'var(--fp-amber)' };
+
+var root = document.getElementById('root');
+var state = { picked: null, openAtDecision: [], open: { 'Signals': false, 'Divergence': false, 'Patterns': false, 'Log feed': false } };
+var KEY = 'fp-theme';
+
+function getTheme() { return 'light'; }
+function setTheme(t) {
+  root.setAttribute('data-fp-theme', t);
+  root.setAttribute('data-bs-theme', t);
+  try { localStorage.setItem(KEY, t); } catch (e) {}
+}
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+function render() {
+  var decided = state.picked !== null;
+  var chosen = '';
+  defs.forEach(function (d) { if (d.id === state.picked) { chosen = d.title; } });
+  document.getElementById('decidedBadge').hidden = !decided;
+  document.getElementById('chosenAlert').hidden = !decided;
+  document.getElementById('chosenTitle').textContent = chosen;
+
+  document.getElementById('opts').innerHTML = defs.map(function (d) {
+    var sel = state.picked === d.id, label = 'Choose this option', btn = 'btn-decide', card = '';
+    if (decided && sel) { label = 'Chosen'; btn = 'btn-chosen'; card = 'is-chosen'; }
+    if (decided && !sel) { label = 'Not chosen'; btn = 'btn-notchosen'; card = 'is-done'; }
+    return '<div class="card fp-stripe ' + card + '" style="--c:var(--fp-blue)"><div class="card-body d-flex flex-wrap gap-3 align-items-center justify-content-between">' +
+      '<div class="d-flex flex-column gap-1" style="flex:1 1 300px;min-width:0">' +
+      '<div class="d-flex align-items-baseline gap-2"><span class="fp-mono fw-bold text-secondary-fp">' + d.rank + '</span><span class="fw-bold" style="font-size:16px">' + esc(d.title) + '</span></div>' +
+      '<div class="small-fp">' + esc(d.evidence) + '</div>' +
+      '<div class="small-fp" style="font-size:12px">Source: ' + esc(d.source) + '</div></div>' +
+      '<button type="button" class="btn ' + btn + '" data-pick="' + d.id + '"' + (decided ? ' disabled' : '') + '>' + label + '</button></div></div>';
+  }).join('');
+
+  var entries = base.slice();
+  if (decided) {
+    var seen = state.openAtDecision.length ? state.openAtDecision.join(', ') : 'none';
+    entries.push({ time: DEC_TIME, role: 'Decision-maker', text: 'Chose: ' + chosen + '. Evidence panels open: ' + seen + '.', isNew: true });
+  }
+  document.getElementById('logList').innerHTML = entries.map(function (e, i) {
+    var r = roles[e.role];
+    return '<li class="card fp-stripe ' + (e.isNew ? 'is-chosen' : '') + '" style="--c:' + r.color + '"><div class="card-body d-flex flex-column gap-1 py-2">' +
+      '<div class="d-flex flex-wrap align-items-center gap-2"><span class="fp-mono fw-bold text-secondary-fp" style="font-size:13px">#' + (i + 1) + ' · ' + esc(e.time) + '</span><span class="badge rounded-pill ' + r.pill + '">' + esc(e.role) + '</span></div>' +
+      '<div style="font-size:14px">' + esc(e.text) + '</div></div></li>';
+  }).join('');
+  var last = entries[entries.length - 1];
+  document.getElementById('logSummary').textContent = entries.length + ' entries. Latest: ' + last.role + ', ' + last.time + '.';
+
+  Object.keys(state.open).forEach(function (k) {
+    var o = state.open[k];
+    var b = root.querySelector('[data-panel="' + k + '"]');
+    b.classList.toggle('collapsed', !o);
+    b.setAttribute('aria-expanded', String(o));
+    root.querySelector('[data-body="' + k + '"]').hidden = !o;
+  });
+}
+
+root.addEventListener('click', function (ev) {
+  var t = ev.target.closest('button');
+  if (!t) { return; }
+  if (t.id === 'btnReset') { state = { picked: null, openAtDecision: [], open: { 'Signals': false, 'Divergence': false, 'Patterns': false, 'Log feed': false } }; render(); }
+  else if (t.hasAttribute('data-panel')) { var k = t.getAttribute('data-panel'); state.open[k] = !state.open[k]; render(); }
+  else if (t.hasAttribute('data-pick') && !t.disabled) {
+    var open = [];
+    ['Signals', 'Divergence', 'Patterns', 'Log feed'].forEach(function (k) { if (state.open[k]) { open.push(k); } });
+    state.picked = t.getAttribute('data-pick'); state.openAtDecision = open; render();
+  }
+});
+setTheme(getTheme());
+render();
+})();
+</script>
+<script src="bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -3,268 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shuttle Flight Log (Flight Plan style)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="flight-plan.css">
+<title>Donald C. Overton III</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="escalation-dashboards.css">
 <style>
-/* Page-specific additions only; everything else comes from flight-plan.css */
-.hero p{max-width:62ch}
-.stat b.sm{font-size:28px}
-.legend{margin-bottom:6px}
-.chip{color:var(--text);font-weight:500;text-transform:none;font-family:inherit}
-.chip:hover{background:var(--panel2)}
-.chip[aria-pressed="false"] i{background:transparent !important;box-shadow:inset 0 0 0 2px var(--c)}
-.era{margin-top:28px}
-.era-head{flex-wrap:wrap;gap:4px 16px;border-radius:4px 4px 0 0}
-.era-head h2{margin:0;font-size:18px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.era-head span{font-size:12px;color:#aab0bf}
-.era .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:10px;
-background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 4px 4px}
-.card .note{margin:0 0 8px;font-size:13.5px;overflow-wrap:anywhere}
-.card.loss{border-color:var(--red)}.card.loss .n{color:var(--red)}
-.hidden{display:none}
-.src{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px;max-width:90ch}
-.src b{color:var(--text);font-weight:700}
-.src a{color:var(--text);overflow-wrap:anywhere}
+/* Page-specific additions only; everything else comes from escalation-dashboards.css */
+.fp-hero p{max-width:68ch}
+.fp-stat b.sm{font-size:26px}
+.bio{max-width:78ch;margin:0 0 28px}
+.bio h2,.sec h2{margin:0 0 12px;font-size:14px;letter-spacing:.2em;text-transform:uppercase}
+.bio p{font-size:16px;line-height:1.6;color:var(--fp-text);margin:0 0 14px}
+.sec{margin-top:32px}
+.sec .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;padding:10px;
+background:var(--fp-panel);border:1px solid var(--fp-line);border-top:0;border-radius:0 0 4px 4px}
+.sec .fp-tile h2{margin:0;font-size:16px;font-weight:800;letter-spacing:.1em}
+.sec .fp-tile span{font-size:12px;color:#aab0bf}
+.fp-card .note{margin:0 0 8px;font-size:13.5px}
+.fp-card .fp-name{margin:4px 0 7px}
+.fp-card.link{padding-right:44px}
+.fp-foot a{color:#fff}
 </style>
 </head>
 <body>
+<div class="fp fp-bridge fp-space" id="root" data-fp-theme="dark" data-bs-theme="dark">
 
-<header class="top"><div class="in">
-<img class="logo" src="logo.png" alt="">
-<div><h1>Mission Control</h1><div class="sub">Space Shuttle flight log</div></div>
+<header class="fp-top"><div class="fp-in">
+<img class="fp-logo" src="logo.png" alt="">
+<div><h1 class="fp-title">Donald C. Overton III</h1><div class="fp-sub">Cloud architect &middot; Engineering team lead</div></div>
+<div class="fp-spacer"></div>
+<div class="d-flex gap-2"><a class="fp-btn fp-btn-ghost" href="https://github.com/doverto1">GitHub</a><a class="fp-btn fp-btn-ghost" href="https://www.linkedin.com/in/donaldoverton">LinkedIn</a></div>
+
+<nav class="navbar navbar-expand-lg p-0 ms-auto" data-bs-theme="dark" aria-label="Site"><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav" aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="siteNav"><ul class="navbar-nav gap-lg-1"><li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Home</a></li><li class="nav-item"><a class="nav-link" href="shuttle-log.html">Shuttle Log</a></li><li class="nav-item"><a class="nav-link" href="challenger.html">Challenger</a></li><li class="nav-item"><a class="nav-link" href="columbia.html">Columbia</a></li><li class="nav-item"><a class="nav-link" href="artemis.html">Artemis</a></li></ul></div></nav>
 </div></header>
 
-<div class="hero"><div class="in">
-<div class="kick">Space Shuttle Program &middot; 1981&ndash;2011</div>
-<h2>Shuttle Flight Log</h2>
-<p>All 135 Space Shuttle missions in launch order, from <i>Columbia</i> on April 12, 1981 to <i>Atlantis</i> on July 8, 2011. Toggle an orbiter to follow one vehicle through the program.</p>
+<div class="fp-hero"><div class="fp-in">
+<div class="fp-kick">System Architect &middot; Arizona State University</div>
+<h2>Donald C. Overton III</h2>
+<p>I build secure, repeatable cloud infrastructure, and I teach others to do the same. Right now I am building agentic AI that keeps a human in the loop.</p>
 </div></div>
 
-<div class="wrap">
-  <div class="stats">
-    <div class="stat"><b class="mono" id="count">135</b><span>Flights shown of 135</span></div>
-    <div class="stat"><b class="sm">Apr 12, 1981</b><span>First launch</span></div>
-    <div class="stat"><b class="sm">Jul 8, 2011</b><span>Last launch</span></div>
-    <div class="stat red"><b class="mono">2</b><span>Vehicles lost</span></div>
+<div class="fp-wrap">
+  <div class="fp-stats" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+    <div class="fp-stat"><b class="fp-mono">15+</b><span>Years in web, cloud and automation</span></div>
+    <div class="fp-stat is-red"><b class="sm">DIT, 2029</b><span>Doctoral program in progress</span></div>
   </div>
-  <div class="legend" id="filters" role="group" aria-label="Filter by orbiter"></div>
-  <div id="eras"></div>
-  <div class="none hidden" id="empty">No orbiters selected. Turn at least one back on.</div>
-  <p class="src"><b>Sources.</b> Launch dates and orbiters: National Aeronautics and Space Administration, John F. Kennedy Space Center. (n.d.). <i>Space shuttle launches</i> (KSC Historical Report No. 1B, SP-2011-7-154-KSC). <a href="https://www.nasa.gov/pdf/537939main_ss-launches-080311.pdf" target="_blank" rel="noopener">nasa.gov/pdf/537939main_ss-launches-080311.pdf</a><br>Payloads and milestones: NASA KSC. (n.d.). <i>Space shuttle launches</i> and <i>Space shuttle missions</i> wall chart (KSC Historical Report No. 1B, FS-2011-6-132-KSC). <a href="https://www.nasa.gov/wp-content/uploads/2023/04/shuttle-launches-wall-chart.pdf" target="_blank" rel="noopener">nasa.gov/wp-content/uploads/2023/04/shuttle-launches-wall-chart.pdf</a><br>First and final orbiter flights: NASA KSC. (n.d.). <i>Space shuttle era facts</i> (NASAfacts, FS-2012-04-069-KSC). <a href="https://www.nasa.gov/wp-content/uploads/2015/03/566250main_shuttle20era20facts_040412.pdf" target="_blank" rel="noopener">nasa.gov/wp-content/uploads/2015/03/566250main_shuttle20era20facts_040412.pdf</a><br>Milestone wording also confirmed on NASA mission pages for STS-1, 4, 5, 6, 7, 8, 41B, 40, 80, 83, 90, 95, 114 and 51L (nasa.gov/mission/sts-N), the NASA reference page <a href="https://www.nasa.gov/reference/the-space-shuttle/" target="_blank" rel="noopener">The Space Shuttle</a> (STS-80 longest flight), <a href="https://www.nasa.gov/history/35-years-ago-sts-26-returns-the-space-shuttle-to-flight/" target="_blank" rel="noopener">STS-26</a>, <a href="https://www.nasa.gov/history/SP-4225/sts60/sts-60.htm" target="_blank" rel="noopener">STS-60</a>, <a href="https://www.nasa.gov/history/15-years-ago-sts-125-the-final-hubble-servicing-mission/" target="_blank" rel="noopener">STS-125</a>, <a href="https://www.nasa.gov/wp-content/uploads/2023/05/312777main-fs-sts119-2009-01-004-jsc-web.pdf" target="_blank" rel="noopener">STS-119 NASAfacts</a> and <a href="https://www.nasa.gov/image-article/this-week-nasa-history-discovery-becomes-first-space-shuttle-dock-with-international-space-station-may-29-1999/" target="_blank" rel="noopener">NASA history: STS-96</a>.<br>Mission numbers on each card show launch order, since STS designations before 1986 were assigned by fiscal year and launch site and do not run in sequence.</p>
+
+  <section class="bio">
+    <h2>About</h2>
+    <p>Donald C. Overton III is a Doctor of Information Technology candidate at Arizona State University. Their research focuses on a decision-support agentic AI framework that helps safety decision-makers see risk warnings, using the Challenger and Columbia disasters as case studies.</p>
+    <p>They also work as a System Architect and Chapter Lead for Solutions Engineering in Enterprise Technology at ASU, where they lead a team of six that helps university partners build and run their own cloud solutions.</p>
+  </section>
+
+  <section class="sec">
+    <div class="fp-tile"><h2>Applied project</h2><span class="fp-mono">Doctor of Information Technology &middot; Started 2026</span></div>
+    <div class="grid" style="grid-template-columns:1fr">
+      <article class="fp-card" style="--c:var(--accent)">
+        <div class="fp-time fp-mono">AGENTIC AI &middot; SAFETY-CRITICAL ORGANIZATIONS</div>
+        <div class="fp-name">Keeping the warning visible</div>
+        <p class="note">The Challenger and Columbia disasters were not caused by missing data. Engineers had accurate risk information in both cases, and it was filtered or diluted before it reached the people who could act on it. My research asks whether agentic AI can help human decision-makers see those warnings, even when the organization pushes against them.</p>
+        <p class="note">I am designing a two-agent, decision-support framework. The first agent monitors mission data and detects dangerous anomalies. The second escalates those signals through a channel that does not depend on the normal chain of command. It also logs every override attempt and flags when what engineers report differs from what management passes up the line. People keep the final decision at every step. The framework's job is to make sure the warning cannot disappear silently.</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="fp-tile"><h2>Skills</h2><span class="fp-mono">Three core areas</span></div>
+    <div class="grid">
+      <article class="fp-card" style="--c:var(--blue)">
+        <div class="fp-name">Cloud and infrastructure</div>
+        <div class="fp-pills"><span class="fp-pill">AWS</span><span class="fp-pill">EC2</span><span class="fp-pill">S3</span><span class="fp-pill">RDS</span><span class="fp-pill">Lambda</span><span class="fp-pill">IAM</span><span class="fp-pill">Systems Manager</span><span class="fp-pill">Azure fundamentals</span></div>
+      </article>
+      <article class="fp-card" style="--c:var(--green)">
+        <div class="fp-name">Automation and delivery</div>
+        <div class="fp-pills"><span class="fp-pill">Terraform</span><span class="fp-pill">Packer</span><span class="fp-pill">Ansible</span><span class="fp-pill">GitHub Actions</span><span class="fp-pill">Jenkins</span><span class="fp-pill">Python</span><span class="fp-pill">PowerShell</span><span class="fp-pill">Bash</span></div>
+      </article>
+      <article class="fp-card" style="--c:var(--accent)">
+        <div class="fp-name">AI and leadership</div>
+        <div class="fp-pills"><span class="fp-pill">AI skills</span><span class="fp-pill">Semi-autonomous agents</span><span class="fp-pill">Mentoring</span><span class="fp-pill">Cloud consulting</span><span class="fp-pill">Architecture documentation</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="fp-tile"><h2>Education and certifications</h2><span class="fp-mono">Arizona State University</span></div>
+    <div class="grid">
+      <article class="fp-card" style="--c:var(--accent)">
+        <div class="fp-time fp-mono">IN PROGRESS &middot; EXPECTED 2029</div>
+        <div class="fp-name">Doctor of Information Technology</div>
+        <p class="note">Ira A. Fulton Schools of Engineering.</p>
+      </article>
+      <article class="fp-card" style="--c:var(--blue)">
+        <div class="fp-time fp-mono">2023</div>
+        <div class="fp-name">M.S., Information Systems Management</div>
+      </article>
+      <article class="fp-card" style="--c:var(--blue)">
+        <div class="fp-time fp-mono">2008</div>
+        <div class="fp-name">B.A.S., Internet/Web Development</div>
+      </article>
+      <article class="fp-card" style="--c:var(--amber)">
+        <div class="fp-time fp-mono">EARNED 2020 &middot; RENEWED MAR 2024</div>
+        <div class="fp-name">AWS Certified Solutions Architect, Associate</div>
+      </article>
+      <article class="fp-card" style="--c:var(--amber)">
+        <div class="fp-time fp-mono">NOV 2025</div>
+        <div class="fp-name">Azure Cloud Fundamentals</div>
+        <p class="note">Microsoft.</p>
+      </article>
+    </div>
+  </section>
 </div>
 
-<footer class="foot"><div class="in">
-<div><b>Shuttle Flight Log</b><p>All 135 Space Shuttle missions in launch order, April 12, 1981 to July 8, 2011.</p></div>
-<ul><li>Dates, orbiters and notes are sourced to NASA (see Sources above).</li><li>Mission numbers show launch order.</li></ul>
+<footer class="fp-foot"><div class="fp-in">
+<div><b>Donald C. Overton III</b><p>System Architect and Chapter Lead, Solutions Engineering, Arizona State University Enterprise Technology.</p></div>
+<ul>
+<li><a href="https://github.com/doverto1">github.com/doverto1</a></li>
+<li><a href="https://www.linkedin.com/in/donaldoverton">linkedin.com/in/donaldoverton</a></li>
+<li>Views on this site are my own.</li>
+</ul>
 </div></footer>
 
-<script>
-var ORB={C:["Columbia","#ee6b5c"],H:["Challenger","#f0a04d"],D:["Discovery","#4fc183"],A:["Atlantis","#5aaee6"],E:["Endeavour","#b08be3"]};
-var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-var DATA=[
-"STS-1|1981-04-12|C|First shuttle mission, orbital flight test",
-"STS-2|1981-11-12|C|OSTA-1 payload",
-"STS-3|1982-03-22|C|OSS-1 payload",
-"STS-4|1982-06-27|C|Final test flight",
-"STS-5|1982-11-11|C|First operational mission",
-"STS-6|1983-04-04|H|First shuttle spacewalk; Challenger's first flight",
-"STS-7|1983-06-18|H|Sally Ride, first American woman in space",
-"STS-8|1983-08-30|H|Guion Bluford, first African American in space",
-"STS-9|1983-11-28|C|Spacelab-1",
-"STS-41-B|1984-02-03|H|First untethered spacewalks, using the MMU",
-"STS-41-C|1984-04-06|H|Solar Max repair; LDEF",
-"STS-41-D|1984-08-30|D|Discovery's first flight",
-"STS-41-G|1984-10-05|H|ERBS, OSTA-3",
-"STS-51-A|1984-11-08|D|Retrieval of Palapa-B2 and Westar-VI",
-"STS-51-C|1985-01-24|D|DoD mission",
-"STS-51-D|1985-04-12|D|Syncom IV-3, Telesat-I",
-"STS-51-B|1985-04-29|H|Spacelab-3",
-"STS-51-G|1985-06-17|D|Arabsat-A, Telstar-3D, Morelos-A",
-"STS-51-F|1985-07-29|H|Spacelab-2",
-"STS-51-I|1985-08-27|D|AUSSAT-1, ASC-1, Syncom IV-4 (Leasat-3 salvage)",
-"STS-51-J|1985-10-03|A|Atlantis's first flight; DoD mission",
-"STS-61-A|1985-10-30|H|Spacelab D-1",
-"STS-61-B|1985-11-26|A|Morelos-B, AUSSAT-2, Satcom Ku-2",
-"STS-61-C|1986-01-12|C|Satcom Ku-1",
-"STS-51-L|1986-01-28|H|Challenger lost 73 seconds after liftoff",
-"STS-26|1988-09-29|D|Return to flight; TDRS-C",
-"STS-27|1988-12-02|A|DoD mission",
-"STS-29|1989-03-13|D|TDRS-D",
-"STS-30|1989-05-04|A|Magellan",
-"STS-28|1989-08-08|C|DoD mission",
-"STS-34|1989-10-18|A|Galileo",
-"STS-33|1989-11-22|D|DoD mission",
-"STS-32|1990-01-09|C|Syncom IV-F5; LDEF retrieval",
-"STS-36|1990-02-28|A|DoD mission",
-"STS-31|1990-04-24|D|Hubble Space Telescope",
-"STS-41|1990-10-06|D|Ulysses",
-"STS-38|1990-11-15|A|DoD mission",
-"STS-35|1990-12-02|C|ASTRO-1",
-"STS-37|1991-04-05|A|Gamma Ray Observatory",
-"STS-39|1991-04-28|D|DoD mission",
-"STS-40|1991-06-05|C|Spacelab Life Sciences-1",
-"STS-43|1991-08-02|A|TDRS-E",
-"STS-48|1991-09-12|D|Upper Atmosphere Research Satellite",
-"STS-44|1991-11-24|A|Defense Support Program satellite",
-"STS-42|1992-01-22|D|IML-1",
-"STS-45|1992-03-24|A|ATLAS-1",
-"STS-49|1992-05-07|E|Endeavour's first flight; Intelsat VI repair",
-"STS-50|1992-06-25|C|USML-1",
-"STS-46|1992-07-31|A|TSS-1, EURECA",
-"STS-47|1992-09-12|E|Spacelab-J",
-"STS-52|1992-10-22|C|LAGEOS II, USMP-1",
-"STS-53|1992-12-02|D|DoD mission",
-"STS-54|1993-01-13|E|TDRS-F",
-"STS-56|1993-04-08|D|ATLAS-2",
-"STS-55|1993-04-26|C|Spacelab D-2",
-"STS-57|1993-06-21|E|SPACEHAB-1; EURECA retrieval",
-"STS-51|1993-09-12|D|ACTS-TOS, ORFEUS-SPAS",
-"STS-58|1993-10-18|C|Spacelab Life Sciences-2",
-"STS-61|1993-12-02|E|First Hubble servicing mission",
-"STS-60|1994-02-03|D|First Russian cosmonaut on a shuttle (Krikalev)",
-"STS-62|1994-03-04|C|USMP-2, OAST-2",
-"STS-59|1994-04-09|E|SRL-1",
-"STS-65|1994-07-08|C|IML-2",
-"STS-64|1994-09-09|D|LITE",
-"STS-68|1994-09-30|E|SRL-2",
-"STS-66|1994-11-03|A|ATLAS-3, CRISTA-SPAS",
-"STS-63|1995-02-03|D|Mir rendezvous and flyaround; SPACEHAB-3",
-"STS-67|1995-03-02|E|ASTRO-2",
-"STS-71|1995-06-27|A|First Shuttle–Mir docking",
-"STS-70|1995-07-13|D|TDRS-G",
-"STS-69|1995-09-07|E|Spartan 201-03, WSF-2",
-"STS-73|1995-10-20|C|USML-2",
-"STS-74|1995-11-12|A|Second Shuttle–Mir docking",
-"STS-72|1996-01-11|E|Space Flyer Unit retrieval",
-"STS-75|1996-02-22|C|TSS-1R, USMP-3",
-"STS-76|1996-03-22|A|Third Shuttle–Mir docking",
-"STS-77|1996-05-19|E|SPACEHAB-4, Spartan-IAE",
-"STS-78|1996-06-20|C|Life and Microgravity Spacelab",
-"STS-79|1996-09-16|A|Fourth Shuttle–Mir docking",
-"STS-80|1996-11-19|C|Longest shuttle flight (17 d 15 h 53 min)",
-"STS-81|1997-01-12|A|Fifth Shuttle–Mir docking",
-"STS-82|1997-02-11|D|Second Hubble servicing mission",
-"STS-83|1997-04-04|C|MSL-1, ended early (fuel cell concern)",
-"STS-84|1997-05-15|A|Sixth Shuttle–Mir docking",
-"STS-94|1997-07-01|C|MSL-1 reflight",
-"STS-85|1997-08-07|D|CRISTA-SPAS-02",
-"STS-86|1997-09-25|A|Seventh Shuttle–Mir docking",
-"STS-87|1997-11-19|C|USMP-4, Spartan 201-04",
-"STS-89|1998-01-22|E|Eighth Shuttle–Mir docking",
-"STS-90|1998-04-17|C|Neurolab; final Spacelab mission",
-"STS-91|1998-06-02|D|Ninth Shuttle–Mir docking",
-"STS-95|1998-10-29|D|John Glenn returns to space; SPACEHAB",
-"STS-88|1998-12-04|E|First ISS flight (Unity module)",
-"STS-96|1999-05-27|D|First shuttle docking with the ISS",
-"STS-93|1999-07-23|C|Chandra X-ray Observatory",
-"STS-103|1999-12-19|D|Third Hubble servicing mission",
-"STS-99|2000-02-11|E|Shuttle Radar Topography Mission",
-"STS-101|2000-05-19|A|Third ISS flight",
-"STS-106|2000-09-08|A|Fourth ISS flight",
-"STS-92|2000-10-11|D|Z1 truss, PMA-3",
-"STS-97|2000-11-30|E|P6 truss solar arrays",
-"STS-98|2001-02-07|A|Destiny laboratory, PMA-2",
-"STS-102|2001-03-08|D|MPLM Leonardo",
-"STS-100|2001-04-19|E|Canadarm2, MPLM Raffaello",
-"STS-104|2001-07-12|A|Quest Joint Airlock",
-"STS-105|2001-08-10|D|MPLM Leonardo, Early Ammonia Servicer",
-"STS-108|2001-12-05|E|MPLM Raffaello",
-"STS-109|2002-03-01|C|Fourth Hubble servicing mission",
-"STS-110|2002-04-08|A|S0 truss, Mobile Transporter",
-"STS-111|2002-06-05|E|Mobile Base System, MPLM Leonardo",
-"STS-112|2002-10-07|A|S1 truss",
-"STS-113|2002-11-23|E|P1 truss",
-"STS-107|2003-01-16|C|Columbia lost during reentry",
-"STS-114|2005-07-26|D|Return to flight after Columbia",
-"STS-121|2006-07-04|D|MPLM Leonardo",
-"STS-115|2006-09-09|A|P3/P4 truss",
-"STS-116|2006-12-09|D|P5 truss",
-"STS-117|2007-06-08|A|S3/S4 truss",
-"STS-118|2007-08-08|E|S5 truss",
-"STS-120|2007-10-23|D|Harmony module",
-"STS-122|2008-02-07|A|Columbus laboratory",
-"STS-123|2008-03-11|E|Kibo ELM-PS, Dextre",
-"STS-124|2008-05-31|D|Kibo JEM-PM, Kibo RMS",
-"STS-126|2008-11-14|E|MPLM Leonardo",
-"STS-119|2009-03-15|D|S6 truss, the final truss element",
-"STS-125|2009-05-11|A|Fifth and final Hubble servicing mission",
-"STS-127|2009-07-15|E|Kibo JEM-EF",
-"STS-128|2009-08-28|D|MPLM Leonardo",
-"STS-129|2009-11-16|A|ELC-1, ELC-2",
-"STS-130|2010-02-08|E|Tranquility module, Cupola",
-"STS-131|2010-04-05|D|MPLM Leonardo",
-"STS-132|2010-05-14|A|Rassvet Mini-Research Module",
-"STS-133|2011-02-24|D|PMM, ELC-4, Robonaut 2; Discovery's final flight",
-"STS-134|2011-05-16|E|AMS, ELC-3; Endeavour's final flight",
-"STS-135|2011-07-08|A|MPLM Raffaello; final flight of Atlantis and the Shuttle Program"
-];
-var ERAS=[
- {from:1,to:25,name:"Test flights to Challenger",span:"1981–1986"},
- {from:26,to:68,name:"Return to flight and the great observatories",span:"1988–1995"},
- {from:69,to:91,name:"Shuttle–Mir",span:"1995–1998"},
- {from:92,to:113,name:"ISS assembly begins, to Columbia",span:"1998–2003"},
- {from:114,to:135,name:"Return to flight and final missions",span:"2005–2011"}
-];
-var LOSS={"STS-51-L":1,"STS-107":1};
-var M=DATA.map(function(l,i){var p=l.split("|"),d=p[1].split("-");
-  return{n:i+1,sts:p[0],y:+d[0],m:+d[1],d:+d[2],o:p[2],note:p[3]};});
-var on={C:1,H:1,D:1,A:1,E:1};
-
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
-function card(m){
-  var lost=!!LOSS[m.sts];
-  var c=el("article","card"+(lost?" over loss":""));
-  c.style.setProperty("--c",ORB[m.o][1]);
-  var t=el("div","t mono",MON[m.m-1]+" "+m.d+", "+m.y);
-  t.appendChild(el("span","c",ORB[m.o][0].toUpperCase()));
-  c.appendChild(t);
-  c.appendChild(el("div","n",m.sts));
-  if(m.note)c.appendChild(el("p","note",m.note));
-  var p=el("div","pills");
-  p.appendChild(el("span","pill","#"+m.n));
-  if(lost)p.appendChild(el("span","pill red","vehicle lost"));
-  c.appendChild(p);
-  return c;
-}
-function render(){
-  var root=document.getElementById("eras");root.textContent="";
-  var shown=0;
-  ERAS.forEach(function(era){
-    var list=M.filter(function(m){return m.n>=era.from&&m.n<=era.to&&on[m.o];});
-    if(!list.length)return;
-    shown+=list.length;
-    var sec=el("section","era");
-    var h=el("div","tile era-head");
-    h.appendChild(el("h2",null,era.name));
-    h.appendChild(el("span","mono",era.span+" · "+list.length+(list.length===1?" flight":" flights")));
-    sec.appendChild(h);
-    var g=el("div","grid");
-    list.forEach(function(m){g.appendChild(card(m));});
-    sec.appendChild(g);root.appendChild(sec);
-  });
-  document.getElementById("empty").classList.toggle("hidden",shown>0);
-  document.getElementById("count").textContent=shown;
-}
-(function init(){
-  var f=document.getElementById("filters");
-  Object.keys(ORB).forEach(function(k){
-    var n=M.filter(function(m){return m.o===k;}).length;
-    var b=el("button","chip");b.type="button";b.id="chip-"+k;b.setAttribute("aria-pressed","true");
-    b.style.setProperty("--c",ORB[k][1]);
-    var dot=el("i");dot.style.background=ORB[k][1];
-    b.appendChild(dot);b.appendChild(document.createTextNode(ORB[k][0]+" · "+n));
-    b.addEventListener("click",function(){
-      on[k]=on[k]?0:1;
-      b.setAttribute("aria-pressed",on[k]?"true":"false");
-      b.classList.toggle("off",!on[k]);
-      render();
-    });
-    f.appendChild(b);
-  });
-  render();
-})();
-</script>
+</div>
+<script src="bootstrap.bundle.min.js"></script>
 </body>
 </html>
